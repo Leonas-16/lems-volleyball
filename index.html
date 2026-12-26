@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LEMS Volleyball">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>LEMS Volleyball</title>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMEIZPIi.css">
+</head>
+<body>
+  <canvas id="c" aria-label="Spielfeld"></canvas>
+  <div id="score" aria-live="polite"></div>
+  <div id="hint" aria-live="polite"></div>
+  <div id="top"><button id="back" hidden>Menü</button><button id="tactics-open" hidden>Taktik</button></div>
+  <div id="tactics" role="dialog" aria-label="Taktik" hidden>
+    <p>Aufstellung:
+      <button data-system="5-1">5-1 (ein Zuspieler)</button><button data-system="4-2">4-2 (zwei Zuspieler)</button></p>
+    <p>Block mit:
+      <button data-blockers="1">1</button><button data-blockers="2">2</button><button data-blockers="3">3</button></p>
+    <p>Abwehr:
+      <button data-defense="tief">Tief (gegen harte Schläge)</button><button data-defense="vor">Vorgezogen (gegen Finten)</button></p>
+    <p><button id="timeout"></button><button id="sub"></button></p>
+    <table><thead><tr><th>Punkte durch</th><th>Blau</th><th>Rot</th></tr></thead><tbody id="stats"></tbody></table>
+    <p>Gezielter Aufschlag: einfach den Spieler oder die Lücke antippen.</p>
+    <button id="tactics-close">Weiterspielen</button>
+  </div>
+  <div id="meter" hidden><div></div></div>
+  <div id="controls">
+    <div data-group="serve">
+      <button data-serve="flatter">Flatter</button><button data-serve="topspin">Topspin</button><button data-serve="sprung">Sprung</button>
+    </div>
+    <div data-group="set">
+      <span>Zuspiel:</span>
+      <button data-set="aussen">Außen</button><button data-set="mitte">Schnell Mitte</button><button data-set="diagonal">Diagonal</button><button data-set="hinten">Hinterfeld</button>
+    </div>
+    <div data-group="attack">
+      <button data-attack="hart">Hart</button><button data-attack="lob">Lob</button><button data-attack="finte">Finte</button><button data-attack="anschlag">Anschlag</button>
+      <button data-direction="linie">Linie</button><button data-direction="diagonal">Diagonale</button>
+    </div>
+    <div data-group="block">
+      <span>Block:</span>
+      <button data-block="-1">Links</button><button data-block="0">Mitte</button><button data-block="1">Rechts</button>
+      <button id="jump">SPRINGEN</button>
+    </div>
+  </div>
+  <div id="menu">
+    <h1>LEMS Volleyball</h1>
+    <p>Du spielst Blau (vorne) gegen den Computer.</p>
+    <button data-format="kurz">Kurzer Satz bis 15</button>
+    <button data-format="lang">Ganzes Spiel (3 Gewinnsätze)</button>
+    <p>Training (langsamer, mit Erklärung)</p>
+    <div>
+      <button data-drill="aufschlag">Aufschlag</button> <button data-drill="annahme">Annahme</button>
+      <button data-drill="angriff">Angriff</button> <button data-drill="block">Block</button>
+    </div>
+    <p><label><input type="checkbox" id="women"> Frauennetz (2,24 m statt 2,43 m)</label></p>
+  </div>
+  <div id="turn">Bitte das iPad quer halten</div>
+
+<form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#102a4a">
+  <h1>LEMS Volleyball</h1>
+  <label>Passwort <input id="pw" type="password" autocomplete="current-password" style="font-size:20px;padding:8px"></label>
+  <button>Los</button>
+  <p id="gate-msg" role="alert"></p>
+</form>
+<script type="module">
+const gate = document.querySelector('#gate'), pw = document.querySelector('#pw'), msg = document.querySelector('#gate-msg');
+async function open(password) {
+  const bin = new Uint8Array(await (await fetch('spiel.bin', { cache: 'no-cache' })).arrayBuffer());
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bin.slice(0, 16), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const js = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bin.slice(16, 28) }, key, bin.slice(28));
+  await import(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
+  gate.remove();
+  localStorage.setItem('lems-pw', password);
+}
+const attempt = p => { msg.textContent = 'Lädt …'; open(p).catch(() => (msg.textContent = 'Das Passwort passt nicht.')); };
+gate.onsubmit = e => { e.preventDefault(); attempt(pw.value.trim()); };
+if (localStorage.getItem('lems-pw')) attempt(localStorage.getItem('lems-pw'));
+</script>
+</body>
+</html>
