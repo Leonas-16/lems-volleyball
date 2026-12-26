@@ -2,5 +2,5 @@
   "name": "LEMS Volleyball", "short_name": "LEMS Volleyball", "lang": "de", "start_url": "./",
   "display": "fullscreen", "orientation": "landscape",
   "background_color": "#102a4a", "theme_color": "#102a4a",
-  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
 }
