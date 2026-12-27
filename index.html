@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-CJTF5Df2.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-RSUAsVq6.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -23,6 +23,8 @@
       <button data-blockers="1">1</button><button data-blockers="2">2</button><button data-blockers="3">3</button></p>
     <p>Abwehr:
       <button data-defense="tief">Tief (gegen harte Schläge)</button><button data-defense="vor">Vorgezogen (gegen Finten)</button></p>
+    <p>Abwehrplätze (Netz oben, dein Feld unten): Chips 5, 6 und 1 verschieben.</p>
+    <div id="abwehr"><i></i><span data-spot="0">5</span><span data-spot="1">6</span><span data-spot="2">1</span></div>
     <p><button id="timeout"></button><button id="sub"></button></p>
     <table><thead><tr><th>Punkte durch</th><th>Blau</th><th>Rot</th></tr></thead><tbody id="stats"></tbody></table>
     <p>Gezielter Aufschlag: Joystick in die Richtung halten und dreimal im grünen Bereich tippen (Werfen, Springen, Schlagen).</p>
@@ -74,7 +76,7 @@
     <p id="online-status" role="status"></p>
     <p class="row"><span>Training:</span><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></p>
   </div>
-  <div id="turn">Bitte das iPad quer halten</div>
+  <div id="turn">Bitte das iPad quer halten</div>
 
 <form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
   <h1>LEMS Volleyball</h1>
