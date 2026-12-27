@@ -9,13 +9,14 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-CXHxZFS4.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BQZJX2V4.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
   <div id="score" aria-live="polite"></div>
   <div id="hint" aria-live="polite"></div>
-  <div id="top"><button id="back" hidden>Menü</button><button id="tactics-open" hidden>Taktik</button></div>
+  <div id="top"><button id="back" hidden>Menü</button><button id="pause-open" hidden>Pause</button><button id="tactics-open" hidden>Taktik</button></div>
+  <div id="pause" role="dialog" aria-label="Pause" hidden><h2>Pause</h2><button id="pause-close" class="on">Weiterspielen</button><button id="pause-menu">Zum Menü</button></div>
   <div id="tactics" role="dialog" aria-label="Taktik" hidden>
     <p>Aufstellung:
       <button data-system="5-1">5-1 (ein Zuspieler)</button><button data-system="4-2">4-2 (zwei Zuspieler)</button></p>
@@ -78,7 +79,7 @@
     <p id="online-status" role="status"></p>
     <p class="row"><span>Training:</span><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></p>
   </div>
-  <div id="turn">Bitte das iPad quer halten</div>
+  <div id="turn">Bitte das iPad quer halten</div>
 
 <form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
   <h1>LEMS Volleyball</h1>
