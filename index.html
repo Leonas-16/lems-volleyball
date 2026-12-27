@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-BxoVxH0R.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DuFemCx6.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -29,6 +29,12 @@
     <button id="tactics-close">Weiterspielen</button>
   </div>
   <div id="meter" hidden><div></div><span>PERFEKT = schneller</span></div>
+  <dialog id="credits">
+    <h2>Fotonachweis</h2>
+    <p>Spielerfotos von Wikimedia Commons, für die Karten quadratisch zugeschnitten und verkleinert.</p>
+    <ul></ul>
+    <button id="credits-close" type="button">Schließen</button>
+  </dialog>
   <div id="speed" hidden><b></b> km/h</div>
   <div id="stick" aria-label="Joystick" hidden><div></div></div>
   <div id="controls">
@@ -57,6 +63,7 @@
       </section>
     </div>
     <small>Kartenwerte sind geschätzt, nicht offiziell.</small>
+    <button id="credits-open" type="button">Fotonachweis</button>
     <label><input type="checkbox" id="relaxed" checked> Entspannt (langsamer und verzeihender)</label>
     <p class="row"><button data-format="kurz">Spielen bis 15</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
     <p class="row"><span>Training:</span><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></p>
