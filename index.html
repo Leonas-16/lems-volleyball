@@ -9,13 +9,14 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQZJX2V4.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BEKDzbLs.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
   <div id="score" aria-live="polite"></div>
   <div id="hint" aria-live="polite"></div>
   <div id="top"><button id="back" hidden>Menü</button><button id="pause-open" hidden>Pause</button><button id="tactics-open" hidden>Taktik</button></div>
+  <div id="end" role="dialog" aria-label="Spielende" hidden><h2></h2><button id="rematch" class="on">Rematch</button><button id="new-teams">Neue Teams wählen</button><button id="end-menu">Zum Menü</button></div>
   <div id="pause" role="dialog" aria-label="Pause" hidden><h2>Pause</h2><button id="pause-close" class="on">Weiterspielen</button><button id="pause-menu">Zum Menü</button></div>
   <div id="tactics" role="dialog" aria-label="Taktik" hidden>
     <p>Aufstellung:
@@ -57,14 +58,16 @@
     <p class="seg"><button data-sex="m">Männer</button><button data-sex="f">Frauen</button></p>
     <div id="teams">
       <section>
-        <div class="head"><img id="logo0" alt=""><h2>Dein Team</h2><select id="team0" aria-label="Dein Team"></select><button data-random="0">Zufall</button><b id="total0"></b></div>
+        <div class="head"><img id="logo0" alt=""><h2>Dein Team</h2><strong id="name0"></strong><select id="team0" aria-label="Dein Team"></select><button data-random="0">Zufall</button><b id="total0"></b><button data-back="0">Anderes Team</button></div>
+        <button type="button" class="take" data-take="0">Diese Mannschaft nehmen</button>
         <div class="lineup"><div class="court" id="court0"></div><ol id="squad0"></ol></div>
         <button type="button" class="edit-team">Startaufstellung ändern</button>
         <h3>Bank</h3>
         <ol id="bench0"></ol>
       </section>
       <section>
-        <div class="head"><img id="logo1" alt=""><h2>Gegner</h2><select id="team1" aria-label="Gegner"></select><button data-random="1">Zufall</button><b id="total1"></b></div>
+        <div class="head"><img id="logo1" alt=""><h2>Gegner</h2><strong id="name1"></strong><select id="team1" aria-label="Gegner"></select><button data-random="1">Zufall</button><b id="total1"></b><button data-back="1">Anderes Team</button></div>
+        <button type="button" class="take" data-take="1">Diese Mannschaft nehmen</button>
         <div class="lineup"><div class="court" id="court1"></div><ol id="squad1"></ol></div>
         <button type="button" class="edit-team">Startaufstellung ändern</button>
         <h3>Bank</h3>
