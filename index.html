@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-CMEIZPIi.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CMlvNvVU.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -25,43 +25,44 @@
       <button data-defense="tief">Tief (gegen harte Schläge)</button><button data-defense="vor">Vorgezogen (gegen Finten)</button></p>
     <p><button id="timeout"></button><button id="sub"></button></p>
     <table><thead><tr><th>Punkte durch</th><th>Blau</th><th>Rot</th></tr></thead><tbody id="stats"></tbody></table>
-    <p>Gezielter Aufschlag: einfach den Spieler oder die Lücke antippen.</p>
+    <p>Gezielter Aufschlag: Joystick in die Richtung halten und Aufschlag drücken.</p>
     <button id="tactics-close">Weiterspielen</button>
   </div>
-  <div id="meter" hidden><div></div></div>
+  <div id="meter" hidden><div></div><span>PERFEKT = schneller</span></div>
+  <div id="stick" aria-label="Joystick" hidden><div></div></div>
   <div id="controls">
     <div data-group="serve">
-      <button data-serve="flatter">Flatter</button><button data-serve="topspin">Topspin</button><button data-serve="sprung">Sprung</button>
+      <p><button data-serve="flatter">Flatter</button><button data-serve="topspin">Topspin</button><button data-serve="sprung">Sprung</button></p>
+      <button class="big" data-act="serve">Aufschlag</button>
     </div>
-    <div data-group="set">
-      <span>Zuspiel:</span>
-      <button data-set="aussen">Außen</button><button data-set="mitte">Schnell Mitte</button><button data-set="diagonal">Diagonal</button><button data-set="hinten">Hinterfeld</button>
-    </div>
+    <div data-group="receive"><button class="big" data-act="play">Annehmen</button></div>
     <div data-group="attack">
-      <button data-attack="hart">Hart</button><button data-attack="lob">Lob</button><button data-attack="finte">Finte</button><button data-attack="anschlag">Anschlag</button>
-      <button data-direction="linie">Linie</button><button data-direction="diagonal">Diagonale</button>
+      <p><button data-act="lob">Lob</button><button data-act="finte">Finte</button><button data-act="anschlag">Anschlag</button></p>
+      <button class="big hot" data-act="hart">Angriff</button>
     </div>
-    <div data-group="block">
-      <span>Block:</span>
-      <button data-block="-1">Links</button><button data-block="0">Mitte</button><button data-block="1">Rechts</button>
-      <button id="jump">SPRINGEN</button>
-    </div>
+    <div data-group="block"><button class="big hot" id="jump">Block!</button></div>
   </div>
   <div id="menu">
     <h1>LEMS Volleyball</h1>
-    <p>Du spielst Blau (vorne) gegen den Computer.</p>
-    <button data-format="kurz">Kurzer Satz bis 15</button>
-    <button data-format="lang">Ganzes Spiel (3 Gewinnsätze)</button>
-    <p>Training (langsamer, mit Erklärung)</p>
-    <div>
-      <button data-drill="aufschlag">Aufschlag</button> <button data-drill="annahme">Annahme</button>
-      <button data-drill="angriff">Angriff</button> <button data-drill="block">Block</button>
+    <p class="seg"><button data-sex="m">Männer</button><button data-sex="f">Frauen</button></p>
+    <div id="teams">
+      <section>
+        <div class="head"><img id="logo0" alt=""><h2>Dein Team</h2><select id="team0" aria-label="Dein Team"></select><button data-random="0">Zufall</button><b id="total0"></b></div>
+        <ol id="squad0"></ol>
+      </section>
+      <section>
+        <div class="head"><img id="logo1" alt=""><h2>Gegner</h2><select id="team1" aria-label="Gegner"></select><button data-random="1">Zufall</button><b id="total1"></b></div>
+        <ol id="squad1"></ol>
+      </section>
     </div>
-    <p><label><input type="checkbox" id="women"> Frauennetz (2,24 m statt 2,43 m)</label></p>
+    <small>Kartenwerte sind geschätzt, nicht offiziell.</small>
+    <label><input type="checkbox" id="relaxed" checked> Entspannt (langsamer und verzeihender)</label>
+    <p class="row"><button data-format="kurz">Spielen bis 15</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
+    <p class="row"><span>Training:</span><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></p>
   </div>
   <div id="turn">Bitte das iPad quer halten</div>
 
-<form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#102a4a">
+<form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
   <h1>LEMS Volleyball</h1>
   <label>Passwort <input id="pw" type="password" autocomplete="current-password" style="font-size:20px;padding:8px"></label>
   <button>Los</button>
@@ -78,7 +79,16 @@ async function open(password) {
   gate.remove();
   localStorage.setItem('lems-pw', password);
 }
-const attempt = p => { msg.textContent = 'Lädt …'; open(p).catch(() => (msg.textContent = 'Das Passwort passt nicht.')); };
+let busy = false; // nur ein Start gleichzeitig, sonst liefen zwei Spiele auf derselben Fläche
+const attempt = p => {
+  if (busy) return;
+  busy = true;
+  msg.textContent = 'Lädt …';
+  open(p).catch(e => {
+    busy = false;
+    msg.textContent = e.name === 'OperationError' ? 'Das Passwort passt nicht.' : 'Laden ging nicht. Internet prüfen und nochmal.';
+  });
+};
 gate.onsubmit = e => { e.preventDefault(); attempt(pw.value.trim()); };
 if (localStorage.getItem('lems-pw')) attempt(localStorage.getItem('lems-pw'));
 </script>
