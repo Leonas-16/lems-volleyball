@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-D-bVrN8w.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dn6SLHG2.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -19,18 +19,27 @@
   <div id="end" role="dialog" aria-label="Spielende" hidden><h2></h2><button id="rematch" class="on">Rematch</button><button id="new-teams">Neue Teams wählen</button><button id="end-menu">Zum Menü</button></div>
   <div id="pause" role="dialog" aria-label="Pause" hidden><h2>Pause</h2><button id="pause-close" class="on">Weiterspielen</button><button id="pause-menu">Zum Menü</button></div>
   <div id="tactics" role="dialog" aria-label="Taktik" hidden>
-    <p>Aufstellung:
-      <button data-system="5-1">5-1 (ein Zuspieler)</button><button data-system="4-2">4-2 (zwei Zuspieler)</button></p>
-    <p>Block mit:
-      <button data-blockers="1">1</button><button data-blockers="2">2</button><button data-blockers="3">3</button></p>
-    <p>Abwehr:
-      <button data-defense="tief">Tief (gegen harte Schläge)</button><button data-defense="vor">Vorgezogen (gegen Finten)</button></p>
-    <p>Abwehrplätze (Netz oben, dein Feld unten): Chips 5, 6 und 1 verschieben.</p>
-    <div id="abwehr"><i></i><span data-spot="0">5</span><span data-spot="1">6</span><span data-spot="2">1</span></div>
-    <p><button id="timeout"></button><button id="sub"></button></p>
-    <table><thead><tr><th>Punkte durch</th><th>Blau</th><th>Rot</th></tr></thead><tbody id="stats"></tbody></table>
-    <p>Gezielter Aufschlag: Joystick in die Richtung halten und dreimal im grünen Bereich tippen (Werfen, Springen, Schlagen).</p>
-    <button id="tactics-close">Weiterspielen</button>
+    <h2>Taktik</h2>
+    <div class="board">
+      <section>
+        <h3>Abwehr: Spieler verschieben</h3>
+        <div id="abwehr"><i></i><b></b><span data-spot="0">L</span><span data-spot="1">AA</span><span data-spot="2">Z/D</span><span class="front" data-spot="3">AA</span><span class="front" data-spot="4">MB</span><span class="front" data-spot="5">Z/D</span></div>
+        <small>Blau = vorne (wenn er nicht blockt), weiß = hinten</small>
+      </section>
+      <section>
+        <h3>Block bei hohem Ball</h3>
+        <p class="seg"><button data-blockers-high="1">1er</button><button data-blockers-high="2">2er</button><button data-blockers-high="3">3er</button></p>
+        <h3>Block bei schnellem Ball</h3>
+        <p class="seg"><button data-blockers="1">1er</button><button data-blockers="2">2er</button><button data-blockers="3">3er</button></p>
+        <h3>Abwehr hinten</h3>
+        <p class="seg"><button data-defense="tief">Tief</button><button data-defense="vor">6 vorgezogen</button></p>
+        <h3>Aufstellung</h3>
+        <p class="seg"><button data-system="5-1">5-1</button><button data-system="4-2">4-2</button></p>
+        <p><button id="timeout"></button><button id="sub"></button></p>
+        <table><thead><tr><th>Punkte durch</th><th>Blau</th><th>Rot</th></tr></thead><tbody id="stats"></tbody></table>
+      </section>
+    </div>
+    <button id="tactics-close" class="on">Weiterspielen</button>
   </div>
   <div id="meter" hidden><div></div><span>PERFEKT = schneller</span></div>
   <dialog id="credits">
@@ -58,7 +67,7 @@
     <p class="seg tabs"><button data-tab="solo">Solo</button><button data-tab="multi">Multiplayer</button><button data-tab="training">Training</button></p>
     <p class="seg"><button data-sex="m">Männer</button><button data-sex="f">Frauen</button></p>
     <div id="multi" data-only="multi">
-      <section><h2>Spiel eröffnen</h2><p class="row"><button id="host">Eröffnen (bis 15)</button><button id="host-long">Eröffnen (3 Sätze)</button></p></section>
+      <section><h2>Spiel eröffnen</h2><p class="row"><button id="host">Eröffnen (bis 25)</button><button id="host-long">Eröffnen (3 Sätze)</button></p></section>
       <section><h2>Spiel beitreten</h2><p class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="Code" aria-label="Code"><button id="join">Beitreten</button></p></section>
       <p id="online-status" role="status"></p>
     </div>
@@ -83,10 +92,10 @@
     <small>Zum Tauschen zwei Spieler antippen. Kartenwerte sind geschätzt, nicht offiziell.</small>
     <button id="credits-open" type="button">Fotonachweis</button>
     <label><input type="checkbox" id="relaxed" checked> Entspannt (langsamer und verzeihender)</label>
-    <p class="row" data-only="solo"><button data-format="kurz">Spielen bis 15</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
+    <p class="row" data-only="solo"><button data-format="kurz">Spielen bis 25</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
     <div class="row" data-only="training"><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></div>
   </div>
-  <div id="turn">Bitte das iPad quer halten</div>
+  <div id="turn">Bitte das Gerät quer halten</div>
 
 <form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
   <h1>LEMS Volleyball</h1>
