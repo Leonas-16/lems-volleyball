@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-BEKDzbLs.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-D-bVrN8w.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -55,7 +55,13 @@
   </div>
   <div id="menu">
     <h1>LEMS Volleyball</h1>
+    <p class="seg tabs"><button data-tab="solo">Solo</button><button data-tab="multi">Multiplayer</button><button data-tab="training">Training</button></p>
     <p class="seg"><button data-sex="m">Männer</button><button data-sex="f">Frauen</button></p>
+    <div id="multi" data-only="multi">
+      <section><h2>Spiel eröffnen</h2><p class="row"><button id="host">Eröffnen (bis 15)</button><button id="host-long">Eröffnen (3 Sätze)</button></p></section>
+      <section><h2>Spiel beitreten</h2><p class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="Code" aria-label="Code"><button id="join">Beitreten</button></p></section>
+      <p id="online-status" role="status"></p>
+    </div>
     <div id="teams">
       <section>
         <div class="head"><img id="logo0" alt=""><h2>Dein Team</h2><strong id="name0"></strong><select id="team0" aria-label="Dein Team"></select><button data-random="0">Zufall</button><b id="total0"></b><button data-back="0">Anderes Team</button></div>
@@ -77,10 +83,8 @@
     <small>Zum Tauschen zwei Spieler antippen. Kartenwerte sind geschätzt, nicht offiziell.</small>
     <button id="credits-open" type="button">Fotonachweis</button>
     <label><input type="checkbox" id="relaxed" checked> Entspannt (langsamer und verzeihender)</label>
-    <p class="row"><button data-format="kurz">Spielen bis 15</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
-    <p class="row"><span>Zu zweit:</span><button id="host">Eröffnen (bis 15)</button><button id="host-long">Eröffnen (3 Sätze)</button><input id="code" inputmode="numeric" maxlength="4" placeholder="Code" aria-label="Code"><button id="join">Beitreten</button></p>
-    <p id="online-status" role="status"></p>
-    <p class="row"><span>Training:</span><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></p>
+    <p class="row" data-only="solo"><button data-format="kurz">Spielen bis 15</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
+    <div class="row" data-only="training"><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></div>
   </div>
   <div id="turn">Bitte das iPad quer halten</div>
 
