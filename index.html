@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-z5xmLt80.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BTEE1v7F.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -61,10 +61,12 @@
       <p><button data-serve="float">Sprung-Float</button><button data-serve="spin">Sprung-Spin</button></p>
       <button class="big" data-act="serve">Aufschlag</button>
     </div>
-    <div data-group="receive"><button class="big" data-act="play">Annehmen</button></div>
+    <div data-group="receive">
+      <p class="kreise"><button data-receive="pritschen">Pritschen</button><button data-receive="bagger">Baggern</button><button data-receive="hecht">Hecht</button></p>
+      <button class="big" data-act="play">Annehmen</button>
+    </div>
     <div data-group="attack">
-      <p><button data-act="lob">Lob</button><button data-act="finte">Finte</button><button data-act="anschlag">Anschlag</button></p>
-      <button class="big hot" data-act="hart">Angriff</button>
+      <p class="kreise"><button data-act="lob">Pritschen</button><button data-act="finte">Tippen</button><button class="hot" data-act="hart">Angriff</button></p>
     </div>
     <div data-group="block"><button class="big hot" id="jump">Block!</button></div>
   </div>
@@ -101,7 +103,7 @@
     <p class="row" data-only="solo"><button data-format="kurz">Spielen bis 25</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
     <div class="row" data-only="training"><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></div>
   </div>
-  <div id="turn">Bitte das Gerät quer halten</div>
+  <div id="turn">Bitte das Gerät quer halten</div>
 
 <form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
   <h1>LEMS Volleyball</h1>
