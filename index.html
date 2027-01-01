@@ -9,22 +9,22 @@
   <link rel="apple-touch-icon" href="./icon.png?v=22b5ea9a">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bdu5qcxb.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-WN2v3V0m.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
   <div id="score" aria-live="polite"></div>
   <div id="hint" aria-live="polite"></div>
-  <div id="top"><button id="back" hidden>Menü</button><button id="pause-open" hidden>Pause</button><button id="tactics-open" hidden>Taktik</button></div>
+  <div id="top"><button id="pause-open" aria-label="Pause, Taktik, Menü" hidden>❚❚</button></div>
   <div id="end" role="dialog" aria-label="Spielende" hidden><h2></h2><button id="rematch" class="on">Rematch</button><button id="new-teams">Neue Teams wählen</button><button id="end-menu">Zum Menü</button></div>
-  <div id="pause" role="dialog" aria-label="Pause" hidden><h2>Pause</h2><button id="pause-close" class="on">Weiterspielen</button><button id="pause-menu">Zum Menü</button></div>
+  <div id="pause" role="dialog" aria-label="Pause" hidden><h2>Pause</h2><button id="pause-close" class="on">Weiterspielen</button><button id="tactics-open" hidden>Taktik</button><button id="pause-menu">Zum Menü</button></div>
   <div id="tactics" role="dialog" aria-label="Taktik" hidden>
     <h2>Taktik</h2>
     <div class="board">
       <section>
         <h3>Abwehr: Spieler verschieben</h3>
         <div id="abwehr"><i></i><b></b><span data-spot="0">L</span><span data-spot="1">AA</span><span data-spot="2">Z/D</span><span class="front" data-spot="3">AA</span><span class="front" data-spot="4">MB</span><span class="front" data-spot="5">Z/D</span></div>
-        <small>Blau = vorne (wenn er nicht blockt), weiß = hinten</small>
+        <small>Grün = vorne (wenn er nicht blockt), weiß = hinten</small>
       </section>
       <section>
         <h3>Block bei hohem Ball</h3>
@@ -71,10 +71,11 @@
     <div data-group="block"><button class="big hot" id="jump">Block!</button></div>
   </div>
   <div id="menu">
-    <h1><img src="./icon.png" alt="">LEMS Volleyball</h1>
+    <h1>LEMS Volleyball</h1>
     <p class="seg tabs"><button data-tab="solo">Solo</button><button data-tab="multi">Multiplayer</button><button data-tab="training">Training</button></p>
     <p class="seg"><button data-sex="m">Männer</button><button data-sex="f">Frauen</button></p>
     <p class="seg" aria-label="Spielball"><button data-ball="0">Ball Weiß</button><button data-ball="1">Ball Grün-Weiß</button><button data-ball="2">Ball Grün-Gold</button></p>
+    <p class="seg" aria-label="Halle"><button data-halle="perugia">Halle Perugia</button><button data-halle="berlin">Halle Berlin</button></p>
     <div id="multi" data-only="multi">
       <section><h2>Spiel eröffnen</h2><p class="row"><button id="host">Eröffnen (bis 25)</button><button id="host-long">Eröffnen (3 Sätze)</button></p></section>
       <section><h2>Spiel beitreten</h2><p class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="Code" aria-label="Code"><button id="join">Beitreten</button></p></section>
@@ -113,7 +114,7 @@
     <button id="lobby-cancel">Abbrechen</button>
   </div>
 
-<form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
+<form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#0f6b4a,#04140e 70%)">
   <h1>LEMS Volleyball</h1>
   <label>Passwort <input id="pw" type="password" autocomplete="current-password" style="font-size:20px;padding:8px"></label>
   <button>Los</button>
