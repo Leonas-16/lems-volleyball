@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=22b5ea9a">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-WN2v3V0m.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-C-WJgZ0Z.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -54,6 +54,11 @@
     <ul></ul>
     <button id="credits-close" type="button">Schließen</button>
   </dialog>
+  <dialog id="halle-dialog" aria-labelledby="halle-h">
+    <h2 id="halle-h">Halle wählen</h2>
+    <div id="halle-liste"></div>
+    <button id="halle-close" type="button">Schließen</button>
+  </dialog>
   <div id="speed" hidden><b></b> km/h<small></small></div>
   <div id="stick" aria-label="Joystick" hidden><div></div></div>
   <div id="controls">
@@ -75,7 +80,7 @@
     <p class="seg tabs"><button data-tab="solo">Solo</button><button data-tab="multi">Multiplayer</button><button data-tab="training">Training</button></p>
     <p class="seg"><button data-sex="m">Männer</button><button data-sex="f">Frauen</button></p>
     <p class="seg" aria-label="Spielball"><button data-ball="0">Ball Weiß</button><button data-ball="1">Ball Grün-Weiß</button><button data-ball="2">Ball Grün-Gold</button></p>
-    <p class="seg" aria-label="Halle"><button data-halle="perugia">Halle Perugia</button><button data-halle="berlin">Halle Berlin</button></p>
+    <p class="seg"><button id="halle-open" type="button">Halle: <span id="halle-name"></span></button></p>
     <div id="multi" data-only="multi">
       <section><h2>Spiel eröffnen</h2><p class="row"><button id="host">Eröffnen (bis 25)</button><button id="host-long">Eröffnen (3 Sätze)</button></p></section>
       <section><h2>Spiel beitreten</h2><p class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="Code" aria-label="Code"><button id="join">Beitreten</button></p></section>
@@ -105,7 +110,7 @@
     <p class="row" data-only="solo"><button data-format="kurz">Spielen bis 25</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
     <div class="row" data-only="training"><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></div>
   </div>
-  <div id="turn">Bitte das Gerät quer halten</div>
+  <div id="turn">Bitte das Gerät quer halten</div>
   <div id="lobby" role="dialog" aria-modal="true" aria-labelledby="lobby-title" hidden>
     <h2 id="lobby-title">Dein Spielcode</h2>
     <output id="lobby-code"></output>
