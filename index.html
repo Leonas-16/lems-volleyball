@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./icon.png?v=b3361bf8">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LEMS Volleyball</title>
-  <link rel="stylesheet" crossorigin href="./assets/index-DgwrRTS6.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-C12ux1Wu.css">
 </head>
 <body>
   <canvas id="c" aria-label="Spielfeld"></canvas>
@@ -103,7 +103,14 @@
     <p class="row" data-only="solo"><button data-format="kurz">Spielen bis 25</button><button data-format="lang">Ganzes Spiel (3 Sätze)</button></p>
     <div class="row" data-only="training"><button data-drill="aufschlag">Aufschlag</button><button data-drill="annahme">Annahme</button><button data-drill="angriff">Angriff</button><button data-drill="block">Block</button></div>
   </div>
-  <div id="turn">Bitte das Gerät quer halten</div>
+  <div id="turn">Bitte das Gerät quer halten</div>
+  <div id="lobby" role="dialog" aria-modal="true" aria-labelledby="lobby-title" hidden>
+    <h2 id="lobby-title">Dein Spielcode</h2>
+    <output id="lobby-code"></output>
+    <p>Auf dem anderen iPad: <b>Multiplayer</b>, Code eingeben, <b>Beitreten</b>.</p>
+    <p class="wait">Warte auf Mitspieler …</p>
+    <button id="lobby-cancel">Abbrechen</button>
+  </div>
 
 <form id="gate" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1d4fc0,#070d1c 70%)">
   <h1>LEMS Volleyball</h1>
