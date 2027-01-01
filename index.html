@@ -147,6 +147,7 @@ const attempt = p => {
 };
 gate.onsubmit = e => { e.preventDefault(); attempt(pw.value.trim()); };
 if (localStorage.getItem('lems-pw')) attempt(localStorage.getItem('lems-pw'));
+navigator.serviceWorker?.register('sw.js'); // speichert alles fürs Spielen ohne Netz
 </script>
 </body>
 </html>
